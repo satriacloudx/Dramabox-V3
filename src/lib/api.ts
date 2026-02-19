@@ -1,4 +1,7 @@
-const API_BASE = '/api';
+// Use direct API URL for server-side rendering
+const API_BASE = typeof window === 'undefined' 
+  ? 'https://restxdb.onrender.com/api'
+  : '/api';
 
 export async function fetchAPI(endpoint: string, options?: RequestInit) {
   const url = `${API_BASE}${endpoint}`;
@@ -10,6 +13,7 @@ export async function fetchAPI(endpoint: string, options?: RequestInit) {
         'Content-Type': 'application/json',
         ...options?.headers,
       },
+      next: { revalidate: 300 },
     });
 
     if (!response.ok) {

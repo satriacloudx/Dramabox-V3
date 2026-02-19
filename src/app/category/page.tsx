@@ -7,6 +7,8 @@ import { GridSkeleton } from '@/components/Skeleton';
 import { api } from '@/lib/api';
 import { extractList, extractGenres } from '@/lib/utils';
 
+export const dynamic = 'force-dynamic';
+
 export default function CategoryPage() {
   const [genres, setGenres] = useState<any[]>([]);
   const [selectedGenre, setSelectedGenre] = useState('');

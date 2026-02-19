@@ -8,6 +8,8 @@ import { api } from '@/lib/api';
 import { extractList, getDramaId, getDramaTitle, getDramaCover, getDramaTags, getEpisodeCount, getDramaViews, formatViews } from '@/lib/utils';
 import { GridSkeleton } from '@/components/Skeleton';
 
+export const dynamic = 'force-dynamic';
+
 export default function RankingPage() {
   const [dramas, setDramas] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);

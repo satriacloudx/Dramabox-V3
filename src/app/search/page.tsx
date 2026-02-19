@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import SearchBar from '@/components/SearchBar';
 import DramaCard from '@/components/DramaCard';
@@ -8,7 +8,7 @@ import { GridSkeleton } from '@/components/Skeleton';
 import { api } from '@/lib/api';
 import { extractList } from '@/lib/utils';
 
-export default function SearchPage() {
+function SearchContent() {
   const searchParams = useSearchParams();
   const query = searchParams.get('q') || '';
   
@@ -101,5 +101,13 @@ export default function SearchPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense fallback={<div className="pt-16 min-h-screen"><GridSkeleton /></div>}>
+      <SearchContent />
+    </Suspense>
   );
 }

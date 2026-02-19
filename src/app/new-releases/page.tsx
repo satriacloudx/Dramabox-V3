@@ -6,6 +6,8 @@ import { GridSkeleton } from '@/components/Skeleton';
 import { api } from '@/lib/api';
 import { extractList } from '@/lib/utils';
 
+export const dynamic = 'force-dynamic';
+
 export default function NewReleasesPage() {
   const [dramas, setDramas] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
