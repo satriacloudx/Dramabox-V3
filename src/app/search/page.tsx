@@ -92,7 +92,7 @@ export default function SearchPage() {
           </>
         ) : query ? (
           <div className="text-center py-20">
-            <p className="text-xl text-gray-400">Tidak ada hasil ditemukan untuk "{query}"</p>
+            <p className="text-xl text-gray-400">Tidak ada hasil ditemukan untuk &quot;{query}&quot;</p>
           </div>
         ) : (
           <div className="text-center py-20">
