@@ -97,9 +97,9 @@ export default async function DramaDetailPage({ params }: PageProps) {
                 <h1 className="text-4xl font-bold mb-4">{title}</h1>
 
                 <div className="flex flex-wrap gap-4 mb-4 text-gray-300">
-                  <span>{episodeCount} Episode</span>
-                  <span>•</span>
-                  <span>{status}</span>
+                  {episodeCount > 0 && <span>{episodeCount} Episode</span>}
+                  {episodeCount > 0 && status && <span>•</span>}
+                  {status && <span>{status}</span>}
                   {views > 0 && (
                     <>
                       <span>•</span>
@@ -121,7 +121,9 @@ export default async function DramaDetailPage({ params }: PageProps) {
                   </div>
                 )}
 
-                <p className="text-gray-300 mb-6 leading-relaxed">{description}</p>
+                {description && (
+                  <p className="text-gray-300 mb-6 leading-relaxed">{description}</p>
+                )}
 
                 <div className="flex flex-wrap gap-4">
                   <Link
@@ -145,9 +147,11 @@ export default async function DramaDetailPage({ params }: PageProps) {
               </div>
             </div>
 
-            <div className="mt-12">
-              <EpisodeList episodes={episodes} dramaId={params.id} />
-            </div>
+            {episodes.length > 0 && (
+              <div className="mt-12">
+                <EpisodeList episodes={episodes} dramaId={params.id} />
+              </div>
+            )}
 
             {relatedDramas.length > 0 && (
               <div className="mt-12">

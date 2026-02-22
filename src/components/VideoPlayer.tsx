@@ -51,6 +51,12 @@ export default function VideoPlayer({
           hls.attachMedia(video);
           hls.on(Hls.Events.MANIFEST_PARSED, () => {
             setLoading(false);
+            // Auto-play video
+            video.play().then(() => {
+              setPlaying(true);
+            }).catch((err) => {
+              console.log('Auto-play prevented:', err);
+            });
           });
           hls.on(Hls.Events.ERROR, (event, data) => {
             if (data.fatal) {
@@ -62,11 +68,23 @@ export default function VideoPlayer({
         } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
           video.src = videoUrl;
           setLoading(false);
+          // Auto-play video
+          video.play().then(() => {
+            setPlaying(true);
+          }).catch((err) => {
+            console.log('Auto-play prevented:', err);
+          });
         }
       });
     } else {
       video.src = videoUrl;
       setLoading(false);
+      // Auto-play video
+      video.play().then(() => {
+        setPlaying(true);
+      }).catch((err) => {
+        console.log('Auto-play prevented:', err);
+      });
     }
   }, [videoUrl]);
 
@@ -82,17 +100,25 @@ export default function VideoPlayer({
       }
     };
     const handleEnded = () => {
+      setPlaying(false);
       if (hasNext) {
+        // Start countdown untuk auto-skip
         setShowCountdown(true);
         let count = 5;
+        setCountdown(count);
+        
         const interval = setInterval(() => {
           count--;
           setCountdown(count);
           if (count === 0) {
             clearInterval(interval);
+            setShowCountdown(false);
             onNext?.();
           }
         }, 1000);
+        
+        // Simpan interval ID untuk bisa di-cancel
+        return () => clearInterval(interval);
       } else {
         onEnded?.();
       }
@@ -235,15 +261,57 @@ export default function VideoPlayer({
       )}
 
       {showCountdown && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black/70">
-          <div className="text-center">
-            <p className="text-2xl mb-4">Episode berikutnya dalam {countdown} detik</p>
-            <button
-              onClick={() => setShowCountdown(false)}
-              className="px-6 py-2 bg-dark-elevated rounded-lg hover:bg-dark-card transition-colors"
-            >
-              Batal
-            </button>
+        <div className="absolute inset-0 flex items-center justify-center bg-black/80 backdrop-blur-sm z-50">
+          <div className="text-center p-8 bg-dark-surface rounded-lg max-w-md mx-4">
+            <div className="mb-6">
+              <div className="relative w-24 h-24 mx-auto mb-4">
+                <svg className="transform -rotate-90 w-24 h-24">
+                  <circle
+                    cx="48"
+                    cy="48"
+                    r="44"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    fill="none"
+                    className="text-dark-elevated"
+                  />
+                  <circle
+                    cx="48"
+                    cy="48"
+                    r="44"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    fill="none"
+                    strokeDasharray={276.46}
+                    strokeDashoffset={276.46 * (1 - countdown / 5)}
+                    className="text-primary transition-all duration-1000"
+                  />
+                </svg>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="text-4xl font-bold text-primary">{countdown}</span>
+                </div>
+              </div>
+              <h3 className="text-2xl font-bold mb-2">Episode Berikutnya</h3>
+              <p className="text-gray-400">Memutar episode selanjutnya dalam {countdown} detik...</p>
+            </div>
+            <div className="flex gap-3 justify-center">
+              <button
+                onClick={() => {
+                  setShowCountdown(false);
+                  onNext?.();
+                }}
+                className="px-6 py-3 bg-primary hover:bg-primary/90 rounded-lg font-semibold transition-colors flex items-center gap-2"
+              >
+                <SkipForward className="w-5 h-5" />
+                Putar Sekarang
+              </button>
+              <button
+                onClick={() => setShowCountdown(false)}
+                className="px-6 py-3 bg-dark-elevated hover:bg-dark-card rounded-lg font-semibold transition-colors"
+              >
+                Batal
+              </button>
+            </div>
           </div>
         </div>
       )}

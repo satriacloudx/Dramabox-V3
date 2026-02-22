@@ -14,6 +14,7 @@ export interface Drama {
   introduction?: string;
   description?: string;
   desc?: string;
+  intro?: string;
   tag?: string | string[];
   typeTwoList?: string[];
   typeTwoName?: string;
@@ -25,7 +26,8 @@ export interface Drama {
   score?: number;
   rating?: number;
   status?: string;
-  isFinish?: boolean;
+  isFinish?: boolean | number;
+  serialStatus?: number;
   [key: string]: any;
 }
 

@@ -78,14 +78,14 @@ export default function Header() {
         )}
 
         {mobileMenuOpen && (
-          <nav className="md:hidden py-4 border-t border-gray-800">
+          <nav className="md:hidden py-4 border-t border-gray-800 space-y-2">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block py-3 px-4 rounded-lg transition-colors ${
-                  pathname === link.href ? 'bg-primary text-white' : 'hover:bg-dark-elevated'
+                  pathname === link.href ? 'bg-primary text-white' : 'hover:bg-dark-elevated text-gray-300'
                 }`}
               >
                 {link.label}

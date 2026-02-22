@@ -48,7 +48,7 @@ export function getDramaTags(drama: Drama): string[] {
 }
 
 export function getDramaDescription(drama: Drama): string {
-  return drama.introduction || drama.description || drama.desc || 'Tidak ada deskripsi';
+  return drama.introduction || drama.description || drama.desc || drama.intro || '';
 }
 
 export function getEpisodeCount(drama: Drama): number {
@@ -65,9 +65,11 @@ export function getDramaRating(drama: Drama): number {
 
 export function getDramaStatus(drama: Drama): string {
   if (drama.status) return drama.status;
-  if (drama.isFinish === true) return 'Tamat';
-  if (drama.isFinish === false) return 'Ongoing';
-  return 'Unknown';
+  if (drama.isFinish === true || drama.isFinish === 1) return 'Tamat';
+  if (drama.isFinish === false || drama.isFinish === 0) return 'Ongoing';
+  if (drama.serialStatus === 1) return 'Tamat';
+  if (drama.serialStatus === 0) return 'Ongoing';
+  return '';
 }
 
 export function getEpisodeIndex(episode: Episode): number {
