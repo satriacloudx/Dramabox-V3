@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Play, Heart, Share2 } from 'lucide-react';
+import { Play, Heart, Share2, Film } from 'lucide-react';
 import { api } from '@/lib/api';
 import {
   extractList,
@@ -52,6 +52,9 @@ export default async function DramaDetailPage({ params }: PageProps) {
       api.getForYou(1).catch(() => ({ data: [] })),
     ]);
 
+    // Debug: Log data structure
+    console.log('Chapters Data:', JSON.stringify(chaptersData, null, 2));
+
     const drama = chaptersData.data || chaptersData;
     const episodes = extractList(chaptersData);
     const relatedDramas = extractList(relatedData).slice(0, 10);
@@ -64,37 +67,55 @@ export default async function DramaDetailPage({ params }: PageProps) {
     const views = getDramaViews(drama);
     const status = getDramaStatus(drama);
 
+    // Debug: Log extracted values
+    console.log('Extracted values:', { title, cover, description, episodeCount, status });
+
     return (
       <div className="pt-16 min-h-screen">
         <div className="relative">
           <div className="absolute inset-0 h-96">
-            <Image
-              src={cover}
-              alt={title}
-              fill
-              className="object-cover blur-2xl opacity-30"
-              sizes="100vw"
-            />
+            {cover && (
+              <Image
+                src={cover}
+                alt={title || 'Drama'}
+                fill
+                className="object-cover blur-2xl opacity-30"
+                sizes="100vw"
+                onError={(e) => {
+                  console.error('Background image failed to load:', cover);
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-dark-bg" />
           </div>
 
           <div className="relative container mx-auto px-4 py-12">
             <div className="flex flex-col md:flex-row gap-8">
               <div className="w-full md:w-80 flex-shrink-0">
-                <div className="relative aspect-drama rounded-lg overflow-hidden shadow-2xl">
-                  <Image
-                    src={cover}
-                    alt={title}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 320px"
-                    priority
-                  />
+                <div className="relative aspect-drama rounded-lg overflow-hidden shadow-2xl bg-dark-elevated">
+                  {cover ? (
+                    <Image
+                      src={cover}
+                      alt={title || 'Drama'}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 320px"
+                      priority
+                      onError={(e) => {
+                        console.error('Cover image failed to load:', cover);
+                      }}
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-gray-500">
+                      <Film className="w-20 h-20" />
+                    </div>
+                  )}
                 </div>
               </div>
 
               <div className="flex-1">
-                <h1 className="text-4xl font-bold mb-4">{title}</h1>
+                <h1 className="text-4xl font-bold mb-4">{title || 'Drama'}</h1>
 
                 <div className="flex flex-wrap gap-4 mb-4 text-gray-300">
                   {episodeCount > 0 && <span>{episodeCount} Episode</span>}
@@ -166,7 +187,10 @@ export default async function DramaDetailPage({ params }: PageProps) {
     console.error('Error loading drama detail:', error);
     return (
       <div className="pt-16 container mx-auto px-4 py-20 text-center">
-        <p className="text-xl">Gagal memuat detail drama. Silakan coba lagi nanti.</p>
+        <p className="text-xl mb-4">Gagal memuat detail drama.</p>
+        <Link href="/" className="text-primary hover:underline">
+          Kembali ke Beranda
+        </Link>
       </div>
     );
   }

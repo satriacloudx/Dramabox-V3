@@ -262,55 +262,37 @@ export default function VideoPlayer({
 
       {showCountdown && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/80 backdrop-blur-sm z-50">
-          <div className="text-center p-8 bg-dark-surface rounded-lg max-w-md mx-4">
+          <div className="text-center p-8">
             <div className="mb-6">
-              <div className="relative w-24 h-24 mx-auto mb-4">
-                <svg className="transform -rotate-90 w-24 h-24">
+              <div className="relative w-32 h-32 mx-auto mb-6">
+                <svg className="transform -rotate-90 w-32 h-32">
                   <circle
-                    cx="48"
-                    cy="48"
-                    r="44"
+                    cx="64"
+                    cy="64"
+                    r="56"
                     stroke="currentColor"
-                    strokeWidth="4"
+                    strokeWidth="6"
                     fill="none"
                     className="text-dark-elevated"
                   />
                   <circle
-                    cx="48"
-                    cy="48"
-                    r="44"
+                    cx="64"
+                    cy="64"
+                    r="56"
                     stroke="currentColor"
-                    strokeWidth="4"
+                    strokeWidth="6"
                     fill="none"
-                    strokeDasharray={276.46}
-                    strokeDashoffset={276.46 * (1 - countdown / 5)}
-                    className="text-primary transition-all duration-1000"
+                    strokeDasharray={351.86}
+                    strokeDashoffset={351.86 * (1 - countdown / 5)}
+                    className="text-primary transition-all duration-1000 ease-linear"
                   />
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-4xl font-bold text-primary">{countdown}</span>
+                  <span className="text-5xl font-bold text-primary">{countdown}</span>
                 </div>
               </div>
               <h3 className="text-2xl font-bold mb-2">Episode Berikutnya</h3>
-              <p className="text-gray-400">Memutar episode selanjutnya dalam {countdown} detik...</p>
-            </div>
-            <div className="flex gap-3 justify-center">
-              <button
-                onClick={() => {
-                  setShowCountdown(false);
-                  onNext?.();
-                }}
-                className="px-6 py-3 bg-primary hover:bg-primary/90 rounded-lg font-semibold transition-colors flex items-center gap-2"
-              >
-                <SkipForward className="w-5 h-5" />
-                Putar Sekarang
-              </button>
-              <button
-                onClick={() => setShowCountdown(false)}
-                className="px-6 py-3 bg-dark-elevated hover:bg-dark-card rounded-lg font-semibold transition-colors"
-              >
-                Batal
-              </button>
+              <p className="text-gray-400 text-lg">Memutar otomatis dalam {countdown} detik</p>
             </div>
           </div>
         </div>
